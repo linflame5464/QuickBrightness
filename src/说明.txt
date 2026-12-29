@@ -1,0 +1,16 @@
+Quick Brightness 1.0　|　Windows 11 x64
+
+双击 QuickBrightness.exe 即可启动，不需要单独安装 Windhawk 或亮度软件。
+右键托盘太阳：预设、微调和读数作用于所有支持 DDC/CI 的外接显示器；也可设置登录启动、重新加载 Win+A 或退出。
+按 Win+A：拖动滑块、滚轮调节，或右键某一行的太阳图标，只调该屏。单屏隐藏名称，多屏显示名称和百分比。
+悬停亮度条左侧的太阳可查看百分比。太阳动画来自本机 Windows；没有内屏时尝试直接创建 QA_Brightness 动画源。若系统不支持则保留静态图标，调光功能不受影响。
+请勿同时运行第二份 Windhawk。首次匹配不同系统版本时可能需要联网下载微软符号，期间可以先用托盘。
+当前架构需要由 ShellHost 承载新版快速设置，Windows 更新可能影响该集成。
+未开机自启时，可随意移动 EXE；开启自启后请保留路径。移动前先取消自启，移到新位置后重新启用。
+退出不会重置已经写入显示器的亮度。彻底移除：先关闭登录自启，退出程序，再删除 EXE 和 %LOCALAPPDATA%\QuickBrightness 运行缓存。
+
+项目与源代码：https://github.com/linflame5464/QuickBrightness
+内置 Windhawk 1.7.3（Michael Maltsev，GPLv3）和基于 bardelyne 的 Per-monitor brightness 3.0 的修改版。只针对 ShellHost.exe，未包含 Windhawk 的编辑器、编译器或 UI。独立启动器及定制模块按 GPLv3 提供，无担保。参见 GPL-3.0.txt、LLVM-LICENSE.txt。内含的 Microsoft 符号组件、其他第三方运行库按原发行方许可使用。
+Windhawk 对应源代码：https://github.com/ramensoftware/windhawk/tree/v1.7.3
+模块上游：https://github.com/ramensoftware/windhawk-mods/blob/cbc35e8691aacc9d6809f1cc2318587e284b6c3c/mods/per-monitor-brightness.wh.cpp
+修改内容：独立托盘、动态对齐、自动标题、原生太阳动画和每屏预设菜单（2026-12-29）。本目录含全部定制源码。构建：Windows 11、PowerShell 7.3+、完整的 Windhawk 1.7.3 便携版及 .NET Framework 4.8，执行 ./Build.ps1 -Windhawk '完整便携目录'。默认复用内置图标，如需重新生成可运行 Icon.py（Python 和 Pillow）。

@@ -1,0 +1,21 @@
+# Generated executables and packaging intermediates
+*.dll
+*.exe
+*.zip
+*.pdb
+*.obj
+*.lib
+*.whl
+SHA256SUMS.txt
+*.log
+*.bak
+*.tmp
+*.ini
+AppData/
+Runtime-*/
+__pycache__/
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
